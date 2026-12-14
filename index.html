@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARSAM SHOP | فروشگاه اینترنتی</title>
+<meta name="description" content="ارسام شاپ؛ خرید آسان، سریع و مطمئن">
+<meta name="theme-color" content="#101b35">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="ARSAM SHOP | فروشگاه اینترنتی">
+<meta property="og:description" content="خرید آسان، سریع و مطمئن از ارسام‌شاپ">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ARSAM SHOP">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{--navy:#101b35;--navy2:#192c4d;--teal:#36d6c3;--bg:#f4f6fa;--text:#19243a;--muted:#7d8798;--red:#b42318}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea,select{font-family:inherit}button{cursor:pointer}
+.container{width:92%;max-width:1200px;margin:auto}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:100;box-shadow:0 3px 15px #0002}
+.topbar{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{color:var(--teal);font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:white}
+nav{display:flex;gap:25px}nav a{text-decoration:none;color:#e4e9f1;font-size:13px}nav a:hover{color:var(--teal)}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cart-button{background:var(--teal);color:var(--navy);border:0;border-radius:10px;padding:12px 15px;font-weight:bold}
+.admin-entry,.small-action{background:#00c6b7;color:#071426;border:0;border-radius:9px;padding:10px;font-weight:bold}
+.menu-button{display:none;background:none;color:white;border:0;font-size:24px}
+.hero{margin-top:25px;min-height:340px;border-radius:24px;overflow:hidden;background:linear-gradient(90deg,#101b35ee,#101b3580),url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400");background-size:cover;background-position:center;display:flex;align-items:center;padding:45px;color:white}
+.hero-content{max-width:570px}.hero-tag{display:inline-block;background:#36d6c326;color:var(--teal);padding:9px 14px;border-radius:30px;font-size:12px;margin-bottom:18px}
+.hero h1{font-size:35px;line-height:1.8;margin-bottom:12px}.hero p{color:#e0e8f3;line-height:2.2;font-size:14px}
+.hero-button{display:inline-block;margin-top:22px;padding:14px 25px;background:var(--teal);color:var(--navy);border-radius:11px;text-decoration:none;font-weight:bold}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0 35px}
+.feature{background:white;border-radius:15px;padding:18px;display:flex;align-items:center;gap:12px;box-shadow:0 3px 15px #00000008}
+.feature-icon{width:45px;height:45px;border-radius:12px;background:#e4f9f5;display:grid;place-items:center;font-size:23px}
+.feature h3{font-size:13px;margin-bottom:7px}.feature p{font-size:11px;color:var(--muted)}
+.section{margin:35px auto}.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px}
+.section-heading h2{font-size:21px}.section-heading p{color:var(--muted);font-size:12px;margin-top:7px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.category{background:white;border-radius:16px;padding:20px 10px;text-align:center;border:1px solid #edf0f5;transition:.2s;cursor:pointer}
+.category:hover{transform:translateY(-4px);border-color:var(--teal)}.category-icon{font-size:34px;margin-bottom:12px}.category h3{font-size:13px}
+.search-box{margin:30px 0 12px}.search-box input{width:100%;padding:16px;border:1px solid #e3e7ed;border-radius:13px;font-size:14px;outline:none;background:white}
+.search-box input:focus{border-color:var(--teal)}.filters{display:flex;gap:9px;overflow-x:auto;padding:5px 0 12px}
+.filter{flex-shrink:0;border:1px solid #e0e5ec;background:white;color:var(--text);padding:10px 17px;border-radius:25px;font-size:12px}
+.filter.active{background:var(--navy);color:white;border-color:var(--navy)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:white;border-radius:17px;padding:12px;border:1px solid #edf0f4;transition:.25s;position:relative}
+.product:hover{transform:translateY(-5px);box-shadow:0 10px 25px #0000000c}
+.product-image{width:100%;height:175px;object-fit:contain;background:#f6f7fa;border-radius:12px}
+.product h3{font-size:14px;margin:14px 0 10px}.product-description{font-size:11px;color:var(--muted);margin-bottom:12px;min-height:22px}
+.price{color:#079b80;font-size:15px;font-weight:bold;margin-bottom:13px}
+.add{width:100%;background:var(--navy);color:white;border:0;border-radius:10px;padding:12px 5px;font-size:12px}.add:hover{background:#243c65}
+.badge{position:absolute;top:20px;right:20px;background:#fff0e8;color:#e66a36;padding:6px 9px;border-radius:7px;font-size:10px}
+.promo{margin:40px 0;padding:30px;background:linear-gradient(120deg,#10213e,#176b79);color:white;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.promo h2{font-size:22px;margin-bottom:10px}.promo p{font-size:13px;line-height:2;color:#d5eeee}.promo-icon{font-size:65px}
+.cart,.panel-card{background:white;border-radius:17px;padding:22px;margin:25px 0}.cart h2,.panel-card h2{font-size:20px;margin-bottom:15px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid #eee;font-size:12px}
+.quantity{display:flex;align-items:center;gap:9px}.quantity button{border:0;background:#e4f9f5;padding:7px 11px;border-radius:7px}
+.total{margin-top:20px;font-size:17px;font-weight:bold;color:#079b80}.empty{color:var(--muted);padding:15px 0;font-size:13px}
+footer{background:var(--navy);color:white;margin-top:50px;padding:40px 0 20px}
+.footer-content{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h3{color:var(--teal);margin-bottom:15px}footer p,footer a{color:#bdc8d8;font-size:12px;line-height:2.5;text-decoration:none}footer a{display:block}
+.copyright{text-align:center;border-top:1px solid #ffffff20;margin-top:30px;padding-top:20px;color:#aab5c5;font-size:11px}
+.admin-overlay,.modal-overlay{display:none;position:fixed;inset:0;z-index:1000;background:#071426cc;overflow-y:auto;padding:15px}
+.admin-box,.modal-box{width:100%;max-width:850px;margin:18px auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 15px 50px #0004}
+.admin-box h2,.modal-box h2{color:var(--navy);margin:12px 0}.admin-box h3{margin:18px 0 12px}
+.admin-box p,.hint{color:var(--muted);font-size:12px;line-height:2}.admin-box hr{border:0;border-top:1px solid #e8ebf0;margin:18px 0}
+.admin-box input,.admin-box textarea,.admin-box select,.modal-box input,.modal-box textarea,.modal-box select,.form-control{display:block;width:100%;padding:12px;margin:9px 0;border:1px solid #dce2eb;border-radius:9px;font-size:13px;background:#fff}
+.admin-box textarea{min-height:75px;resize:vertical}
+.admin-box button,.modal-box button,.action-btn{border:0;border-radius:8px;padding:10px 14px;margin:5px 3px 5px 0;background:var(--navy);color:#fff;font-size:12px}
+.admin-box .admin-close,.modal-close{float:left;background:#e9edf3;color:var(--navy)}
+.admin-product,.order-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid #e8ebf0;border-radius:10px;padding:12px;margin:10px 0}
+.admin-product p{margin-right:auto}.delete{background:#b42318!important}.edit{background:#176b79!important}
+.image-preview{display:none;width:110px;height:110px;object-fit:contain;background:#f4f6fa;border:1px solid #e1e5eb;border-radius:12px;margin:10px 0}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.tab{background:#edf1f6!important;color:var(--navy)!important}.tab.active{background:var(--navy)!important;color:white!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.muted{color:var(--muted)}.status{padding:5px 9px;border-radius:20px;background:#e4f9f5;color:#087e6b;font-size:11px}
+.favorite{position:absolute;left:18px;top:16px;border:0;background:white;border-radius:50%;width:32px;height:32px;font-size:17px}
+.money-result{background:#f3f8f8;padding:12px;border-radius:9px;margin:10px 0;font-size:12px;line-height:2}
+.notice{background:#fff7e6;border:1px solid #f3d49a;padding:12px;border-radius:9px;font-size:12px;line-height:2;margin:10px 0}
+.invoice{border:1px dashed #9aa5b5;border-radius:12px;padding:18px;margin:12px 0}
+.support-fab{position:fixed;bottom:18px;left:18px;z-index:90;background:var(--teal);color:var(--navy);border:0;border-radius:50px;padding:13px 17px;font-weight:bold;box-shadow:0 5px 18px #0002}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(4,1fr)}nav{gap:12px}}
+@media(max-width:600px){.topbar{min-height:65px}.logo{font-size:19px}nav{display:none;position:absolute;top:65px;right:0;left:0;background:var(--navy);padding:20px;flex-direction:column}nav.show{display:flex}.menu-button{display:block}.cart-button,.admin-entry{padding:9px;font-size:10px}.hero{min-height:300px;padding:25px 20px;background-position:center}.hero h1{font-size:25px}.hero p{font-size:12px}.features{grid-template-columns:1fr;gap:10px}.feature{padding:13px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{padding:9px}.product-image{height:125px}.product h3{font-size:12px}.price{font-size:12px}.add{font-size:10px}.section-heading h2{font-size:17px}.promo{padding:20px}.promo h2{font-size:17px}.promo-icon{font-size:45px}.footer-content{grid-template-columns:1fr 1fr}.footer-content>div:first-child{grid-column:1/-1}.cart{padding:15px}.cart-item{flex-wrap:wrap}.grid2{grid-template-columns:1fr}.admin-box,.modal-box{padding:15px}}
+@media print{header,footer,.admin-overlay,.support-fab,.no-print{display:none!important}body{background:white}.invoice{border:0}}
+</style>
+</head>
+<body>
+<header><div class="container topbar">
+<div class="logo">ARSAM <span>SHOP</span></div>
+<nav id="nav"><a href="#home">خانه</a><a href="#categories">دسته‌بندی</a><a href="#products-section">محصولات</a><a href="#about">درباره ما</a></nav>
+<div class="header-actions">
+<button class="cart-button" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 سبد <span id="cartCount">۰</span></button>
+<button class="admin-entry" onclick="openAdmin()">⚙️ مدیریت</button>
+<button class="small-action" onclick="openAccount()">👤 حساب</button>
+<button class="menu-button" onclick="toggleMenu()">☰</button>
+</div></div></header>
+<main class="container">
+<section class="hero" id="home"><div class="hero-content"><span class="hero-tag">فروشگاه اینترنتی ARSAM SHOP</span><h1>خرید هوشمندانه، تجربه‌ای متفاوت</h1><p>بهترین محصولات را با تجربه خریدی آسان، سریع و مطمئن پیدا کن. دنیای خرید آنلاین همین‌جاست!</p><a class="hero-button" href="#products-section">مشاهده محصولات ←</a></div></section>
+<section class="features">
+<div class="feature"><div class="feature-icon">🚚</div><div><h3>ارسال سفارش</h3><p>امکان ارسال به سراسر کشور</p></div></div>
+<div class="feature"><div class="feature-icon">🛍️</div><div><h3>خرید آسان</h3><p>انتخاب راحت محصولات</p></div></div>
+<div class="feature"><div class="feature-icon">💬</div><div><h3>پشتیبانی</h3><p>پاسخ‌گویی به مشتریان</p></div></div>
+</section>
+<section class="section" id="categories"><div class="section-heading"><div><h2>دسته‌بندی محصولات</h2><p>محصول مورد علاقه‌ات را انتخاب کن</p></div></div>
+<div class="categories">
+<div class="category" onclick="selectCategory('دیجیتال')"><div class="category-icon">🎧</div><h3>کالای دیجیتال</h3></div>
+<div class="category" onclick="selectCategory('پوشاک')"><div class="category-icon">👕</div><h3>پوشاک</h3></div>
+<div class="category" onclick="selectCategory('ورزشی')"><div class="category-icon">👟</div><h3>ورزشی</h3></div>
+<div class="category" onclick="selectCategory('اکسسوری')"><div class="category-icon">⌚</div><h3>اکسسوری</h3></div>
+</div></section>
+<section class="section" id="products-section"><div class="section-heading"><div><h2>محصولات فروشگاه</h2><p>محصولات منتخب ارسام‌شاپ</p></div></div>
+<div class="search-box"><input id="search" type="search" placeholder="🔍 جست‌وجوی نام محصول، توضیحات یا دسته..." oninput="showProducts()"></div>
+<div class="filters">
+<button class="filter active" onclick="selectCategory('همه',this)">همه</button><button class="filter" onclick="selectCategory('دیجیتال',this)">دیجیتال</button><button class="filter" onclick="selectCategory('پوشاک',this)">پوشاک</button><button class="filter" onclick="selectCategory('ورزشی',this)">ورزشی</button><button class="filter" onclick="selectCategory('اکسسوری',this)">اکسسوری</button>
+<select class="filter" id="sortProducts" onchange="showProducts()"><option value="default">مرتب‌سازی پیش‌فرض</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option><option value="name">نام محصول</option></select>
+</div><div class="products" id="products"></div></section>
+<section class="promo"><div><h2>به دنیای ARSAM SHOP خوش آمدی!</h2><p>محصولات متنوع، تجربه خرید آسان و طراحی مدرن.</p></div><div class="promo-icon">🎁</div></section>
+<section class="cart" id="cart"><h2>🛒 سبد خرید شما</h2><div id="cartItems"><p class="empty">سبد خرید شما خالی است.</p></div>
+<div class="grid2"><input class="form-control" id="couponInput" placeholder="کد تخفیف"><button class="action-btn" onclick="applyCoupon()">اعمال کد تخفیف</button></div><p class="hint" id="couponMessage">کد آزمایشی: ARSAM10 (۱۰٪ تخفیف)</p>
+<div class="total" id="total">مجموع: ۰ تومان</div><button class="action-btn" onclick="checkout()">ثبت سفارش</button>
+</section>
+<section class="panel-card"><h2>🔢 تبدیل مبلغ تومان به حروف و ریال</h2><input class="form-control" id="moneyInput" inputmode="numeric" placeholder="مبلغ را به تومان وارد کنید" oninput="updateMoneyWords()"><div class="money-result" id="moneyWords">مبلغ به حروف: صفر تومان<br>معادل ریالی: صفر ریال</div></section>
+</main>
+<footer id="about"><div class="container"><div class="footer-content"><div><h3>ARSAM SHOP</h3><p>فروشگاه اینترنتی ارسام؛ تلاش برای تجربه خریدی آسان و لذت‌بخش.</p></div><div><h3>دسترسی سریع</h3><a href="#home">صفحه اصلی</a><a href="#categories">دسته‌بندی‌ها</a><a href="#products-section">محصولات</a></div><div><h3>خدمات مشتریان</h3><a href="#about">درباره ما</a><a href="mailto:support@example.com">تماس با ما</a><a href="#cart">سبد خرید</a></div></div><div class="copyright">© تمامی حقوق برای ARSAM SHOP محفوظ است.</div></div></footer>
+<button class="support-fab" onclick="openSupport()">💬 پشتیبانی</button>
+
+<div class="modal-overlay" id="accountModal" onclick="if(event.target===this)closeModal('accountModal')"><div class="modal-box"><button class="modal-close" onclick="closeModal('accountModal')">بستن ✕</button><h2>حساب مشتری</h2><p class="hint">حساب آزمایشی این نسخه فقط روی همین مرورگر ذخیره می‌شود.</p><input id="customerName" placeholder="نام و نام خانوادگی"><input id="customerPhone" inputmode="tel" placeholder="شماره موبایل"><input id="customerAddress" placeholder="آدرس تحویل"><button onclick="saveCustomer()">ذخیره اطلاعات</button><hr><h3>سفارش‌های من</h3><div id="myOrders"></div></div></div>
+
+<div class="modal-overlay" id="checkoutModal" onclick="if(event.target===this)closeModal('checkoutModal')"><div class="modal-box"><button class="modal-close" onclick="closeModal('checkoutModal')">بستن ✕</button><h2>تکمیل سفارش</h2><p class="hint">اطلاعات تحویل را وارد کن. این نسخه پرداخت آنلاین واقعی ندارد.</p><input id="checkoutName" placeholder="نام تحویل‌گیرنده"><input id="checkoutPhone" inputmode="tel" placeholder="شماره موبایل"><textarea id="checkoutAddress" placeholder="آدرس کامل"></textarea><div id="checkoutSummary" class="money-result"></div><button onclick="confirmOrder()">ثبت سفارش آزمایشی</button></div></div>
+
+<div class="modal-overlay" id="invoiceModal" onclick="if(event.target===this)closeModal('invoiceModal')"><div class="modal-box"><button class="modal-close no-print" onclick="closeModal('invoiceModal')">بستن ✕</button><div id="invoiceContent"></div><button class="no-print" onclick="window.print()">چاپ / ذخیره فاکتور</button></div></div>
+
+<div class="modal-overlay" id="supportModal" onclick="if(event.target===this)closeModal('supportModal')"><div class="modal-box"><button class="modal-close" onclick="closeModal('supportModal')">بستن ✕</button><h2>پشتیبانی ARSAM SHOP</h2><p>برای پشتیبانی، پیام خود را آماده کن:</p><textarea id="supportMessage" placeholder="متن پیام..."></textarea><a id="supportEmail" href="mailto:support@example.com">ارسال ایمیل به پشتیبانی</a><p class="hint">آدرس ایمیل نمونه است؛ آن را با ایمیل واقعی فروشگاه جایگزین کن.</p></div></div>
+
+<div class="admin-overlay" id="adminPanel" onclick="if(event.target===this)closeAdmin()"><div class="admin-box">
+<button class="admin-close" onclick="closeAdmin()">بستن ✕</button><h2>مدیریت ARSAM SHOP</h2><p>پنل آزمایشی؛ رمز پیش‌فرض: 2580</p>
+<div class="tabs"><button class="tab active" onclick="adminTab('productsTab',this)">محصولات و موجودی</button><button class="tab" onclick="adminTab('ordersTab',this)">سفارش‌ها</button><button class="tab" onclick="adminTab('reportsTab',this)">گزارش فروش</button></div>
+<div id="productsTab"><hr><h3 id="formTitle">افزودن محصول جدید</h3>
+<input id="pName" placeholder="نام محصول"><input id="pPrice" type="number" min="0" placeholder="قیمت به تومان"><input id="pStock" type="number" min="0" placeholder="موجودی انبار">
+<input id="pCategory" placeholder="دسته‌بندی (مثلاً دیجیتال)"><input id="pImage" type="url" placeholder="آدرس تصویر (اختیاری)">
+<label for="pImageFile" class="hint">یا انتخاب عکس از گالری گوشی:</label><input id="pImageFile" type="file" accept="image/*"><img id="imagePreview" class="image-preview" alt="پیش‌نمایش عکس">
+<input id="pBadge" placeholder="برچسب محصول (اختیاری)"><textarea id="pDescription" placeholder="توضیحات محصول"></textarea>
+<button onclick="saveAdminProduct()">ذخیره محصول</button><button onclick="cancelEdit()">لغو و پاک‌کردن فرم</button><hr><h3>فهرست محصولات</h3><div id="adminProducts"></div></div>
+<div id="ordersTab" hidden><hr><h3>مدیریت سفارش‌ها</h3><div id="adminOrders"></div></div>
+<div id="reportsTab" hidden><hr><h3>گزارش فروش</h3><div id="adminReports"></div></div>
+</div></div>
+
+<script>
+"use strict";
+const DEFAULT_PRODUCTS=[
+{id:1,name:"هدفون بلوتوثی",category:"دیجیتال",price:850000,stock:12,description:"هدفون با طراحی مدرن",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",badge:"پرفروش"},
+{id:2,name:"ساعت هوشمند",category:"اکسسوری",price:1250000,stock:8,description:"ساعت هوشمند با طراحی زیبا",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",badge:"ویژه"},
+{id:3,name:"کفش ورزشی",category:"ورزشی",price:2100000,stock:6,description:"کفش مناسب استفاده روزمره",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",badge:"محبوب"},
+{id:4,name:"عینک آفتابی",category:"اکسسوری",price:650000,stock:10,description:"عینک با طراحی جذاب",image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500",badge:"جدید"},
+{id:5,name:"تی‌شرت اسپرت",category:"پوشاک",price:490000,stock:15,description:"تی‌شرت مناسب استایل روزانه",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",badge:"جدید"},
+{id:6,name:"کوله پشتی",category:"پوشاک",price:980000,stock:7,description:"کوله مناسب استفاده روزانه",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",badge:"محبوب"},
+{id:7,name:"اسپیکر بلوتوثی",category:"دیجیتال",price:1150000,stock:9,description:"اسپیکر قابل حمل",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500",badge:"ویژه"},
+{id:8,name:"کفش روزمره",category:"ورزشی",price:1750000,stock:5,description:"کفش راحت و سبک",image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=500",badge:"محبوب"}
+];
+const getStore=(key,fallback)=>{try{const v=lo
