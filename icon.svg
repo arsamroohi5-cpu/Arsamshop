@@ -1,0 +1,8 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#071426"/>
+  <path d="M110 350 L205 130 H307 L402 350 H320 L256 190 L192 350 Z" fill="#20D6C2"/>
+  <text x="256" y="425" font-size="55" font-weight="bold"
+        text-anchor="middle" fill="white"
+        font-family="Arial">ARSAM</text>
+</svg>
