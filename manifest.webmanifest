@@ -1,0 +1,20 @@
+
+{
+  "name": "ARSAM SHOP",
+  "short_name": "ARSAM",
+  "description": "فروشگاه اینترنتی ارسام شاپ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
