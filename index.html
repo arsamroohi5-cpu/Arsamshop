@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARSAM SHOP | فروشگاه اینترنتی</title>
+<meta name="description" content="ارسام شاپ؛ خرید آسان، سریع و مطمئن">
+<meta name="theme-color" content="#ef4056">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="ARSAM SHOP | فروشگاه اینترنتی">
+<meta property="og:description" content="خرید آسان، سریع و مطمئن از ارسام‌شاپ">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{--red:#ef4056;--red-dark:#d92d45;--ink:#3f4064;--muted:#81858b;--line:#e6e8eb;--bg:#f1f2f4;--white:#fff;--green:#00a049;--navy:#19243a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#23254a;font-size:14px}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1240px,94%);margin:auto}
+header{background:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px #0000000b}
+.header-top{display:flex;align-items:center;gap:22px;min-height:76px}
+.logo{font-size:25px;font-weight:900;color:var(--red);white-space:nowrap;letter-spacing:.3px}
+.logo span{color:#30334e}
+.search-wrap{flex:1;position:relative}
+.search-wrap input{width:100%;height:44px;background:#f1f2f4;border:1px solid transparent;border-radius:9px;padding:0 45px 0 15px;outline:none}
+.search-wrap input:focus{background:#fff;border-color:#cfd2d8}
+.search-icon{position:absolute;right:15px;top:12px;color:#777}
+.header-actions{display:flex;align-items:center;gap:9px}
+.header-btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:11px 13px;color:#34364f;font-size:12px}
+.header-btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.header-btn:hover{border-color:var(--red)}
+.nav-row{border-top:1px solid #f1f1f1}
+.nav-inner{display:flex;align-items:center;gap:25px;min-height:43px;overflow-x:auto;white-space:nowrap}
+.nav-inner a{font-size:12px;color:#62666d}
+.nav-inner a:first-child{font-weight:bold;color:#30334e}
+.nav-inner a:hover{color:var(--red)}
+.menu-button{display:none;border:0;background:none;font-size:22px}
+.hero{margin:18px auto 15px;border-radius:13px;overflow:hidden;min-height:290px;background:linear-gradient(90deg,#161b35e8,#161b3550),url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1500") center/cover;display:flex;align-items:center;color:#fff;padding:35px 5%}
+.hero-content{max-width:570px}
+.hero-tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff50;border-radius:30px;padding:8px 13px;font-size:11px;margin-bottom:16px}
+.hero h1{font-size:31px;line-height:1.9;margin-bottom:8px}
+.hero p{font-size:13px;line-height:2;color:#f1f2f5}
+.hero-button{display:inline-block;background:var(--red);color:white;border-radius:8px;padding:13px 22px;margin-top:18px;font-weight:bold;font-size:12px}
+.benefits{background:#fff;border-radius:12px;padding:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.benefit{display:flex;align-items:center;gap:10px;justify-content:center}
+.benefit-icon{width:40px;height:40px;border-radius:50%;background:#fff0f2;display:grid;place-items:center;font-size:20px}
+.benefit b{display:block;font-size:11px;margin-bottom:5px}.benefit small{font-size:10px;color:var(--muted)}
+.section{margin:22px auto}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.section-head h2{font-size:17px;color:#30334e}
+.section-head p{font-size:11px;color:var(--muted);margin-top:6px}
+.category-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.category{background:#fff;border:1px solid #eee;border-radius:11px;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:.2s}
+.category:hover{border-color:#f5a1ad;transform:translateY(-2px)}
+.category-icon{font-size:29px}.category h3{font-size:12px}
+.deal-banner{background:#e73350;color:#fff;border-radius:12px;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;margin:22px 0;gap:12px}
+.deal-banner h2{font-size:17px;margin-bottom:7px}.deal-banner p{font-size:11px;opacity:.9}.deal-banner .gift{font-size:42px}
+.products-shell{background:#fff;border-radius:12px;padding:18px}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}
+.filters{display:flex;gap:7px;overflow-x:auto;flex:1}
+.filter{border:1px solid var(--line);background:#fff;color:#5d6170;border-radius:7px;padding:9px 13px;font-size:11px;white-space:nowrap}
+.filter.active{border-color:var(--red);color:var(--red);background:#fff7f8}
+#sortProducts{max-width:190px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #f0f0f0;border-right:1px solid #f0f0f0}
+.product{position:relative;background:#fff;padding:14px;border-left:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;min-width:0;transition:.2s}
+.product:hover{box-shadow:0 4px 18px #00000012;z-index:1}
+.product-image{width:100%;height:170px;object-fit:contain;display:block;margin:0 auto 12px}
+.product h3{font-size:12px;line-height:1.9;min-height:44px;color:#34364f}
+.product-description{font-size:10px;color:var(--muted);line-height:1.8;min-height:28px;margin:5px 0}
+.product-meta{display:flex;align-items:center;justify-content:space-between;margin:8px 0;color:#9a9da4;font-size:10px}
+.price{font-size:14px;font-weight:bold;color:#30334e;text-align:left;margin:10px 0}
+.price small{font-size:10px;font-weight:normal}
+.add{width:100%;border:1px solid var(--red);color:var(--red);background:#fff;border-radius:7px;padding:10px 5px;font-size:11px;font-weight:bold}
+.add:hover{background:var(--red);color:#fff}.add:disabled{opacity:.45;cursor:not-allowed}
+.badge{position:absolute;top:12px;right:12px;background:#fff0f2;color:var(--red);padding:5px 8px;border-radius:5px;font-size:9px}
+.favorite{position:absolute;top:10px;left:10px;width:30px;height:30px;border:1px solid #eee;border-radius:50%;background:#fff;font-size:16px;color:var(--red)}
+.stock{font-size:10px;color:var(--green)}
+.cart,.panel-card{background:#fff;border-radius:12px;padding:20px;margin:22px 0}
+.cart h2,.panel-card h2{font-size:17px;margin-bottom:15px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #eee;font-size:12px}
+.quantity{display:flex;align-items:center;gap:9px}.quantity button{border:0;background:#f1f2f4;padding:6px 10px;border-radius:6px}
+.total{margin:18px 0;font-size:16px;font-weight:bold;color:var(--red)}
+.empty{color:var(--muted);padding:18px 0;font-size:12px}
+.action-btn{border:0;border-radius:7px;padding:11px 16px;background:var(--red);color:#fff;font-size:12px;font-weight:bold}
+.action-btn.secondary{background:#f1f2f4;color:#333}
+.form-control{display:block;width:100%;padding:12px;margin:8px 0;border:1px solid #dfe1e6;border-radius:8px;background:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.money-result{background:#f7f7f9;padding:12px;border-radius:8px;margin:10px 0;font-size:12px;line-height:2}
+.hint{color:var(--muted);font-size:11px;line-height:2}
+footer{background:#fff;margin-top:35px;padding:32px 0 15px;border-top:1px solid #e8e8e8}
+.footer-content{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
+footer h3{font-size:14px;margin-bottom:12px;color:#30334e}
+footer p,footer a{color:#777d86;font-size:11px;line-height:2.5}footer a{display:block}
+.copyright{text-align:center;border-top:1px solid #eee;margin-top:22px;padding-top:15px;color:#92969d;font-size:10px}
+.admin-overlay,.modal-overlay{display:none;position:fixed;inset:0;z-index:1000;background:#101323b8;overflow-y:auto;padding:14px}
+.admin-box,.modal-box{width:100%;max-width:850px;margin:18px auto;background:#fff;border-radius:13px;padding:20px;box-shadow:0 15px 50px #0003}
+.admin-box h2,.modal-box h2{color:#30334e;margin:12px 0}.admin-box h3{margin:18px 0 12px}
+.admin-box p{color:var(--muted);font-size:11px;line-height:2}
+.admin-box hr{border:0;border-top:1px solid #e8ebf0;margin:17px 0}
+.admin-box input,.admin-box textarea,.admin-box select,.modal-box input,.modal-box textarea,.modal-box select{display:block;width:100%;padding:11px;margin:8px 0;border:1px solid #dce0e6;border-radius:8px;font-size:12px;background:#fff}
+.admin-box textarea,.modal-box textarea{min-height:75px}
+.admin-box button,.modal-box button,.action-btn{border:0;border-radius:7px;padding:10px 13px;margin:4px 3px 4px 0;background:var(--red);color:#fff;font-size:11px}
+.admin-box .admin-close,.modal-close{float:left;background:#f1f2f4;color:#333}
+.admin-product,.order-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid #eee;border-radius:9px;padding:12px;margin:9px 0}
+.admin-product p{margin-right:auto}.delete{background:#b42318!important}.edit{background:#176b79!important}
+.image-preview{display:none;width:110px;height:110px;object-fit:contain;background:#f4f6fa;border:1px solid #e1e5eb;border-radius:10px;margin:10px 0}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.tab{background:#f1f2f4!important;color:#333!important}.tab.active{background:var(--red)!important;color:white!important}
+.status{padding:5px 9px;border-radius:20px;background:#e8f7ed;color:#087e45;font-size:10px}
+.notice{background:#fff7e6;border:1px solid #f3d49a;padding:12px;border-radius:8px;font-size:11px;line-height:2;margin:10px 0}
+.invoice{border:1px dashed #9aa5b5;border-radius:10px;padding:18px;margin:12px 0;line-height:2}
+.support-fab{position:fixed;bottom:17px;left:17px;z-index:90;background:#fff;color:var(--red);border:1px solid #f3c4cb;border-radius:30px;padding:12px 16px;font-weight:bold;box-shadow:0 3px 14px #0002}
+@media(max-width:900px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.header-top{gap:12px}.header-actions{gap:5px}.header-btn{padding:10px;font-size:10px}}
+@media(max-width:650px){.container{width:94%}.header-top{min-height:62px;gap:9px}.logo{font-size:18px}.search-wrap{order:3;flex-basis:100%;margin-bottom:10px}.header-top{flex-wrap:wrap;padding-top:9px}.header-actions{margin-right:auto}.header-btn{padding:8px;font-size:10px}.menu-button{display:block}.nav-inner{display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px 0}.nav-inner.show{display:flex}.nav-inner a{padding:10px 4px;border-bottom:1px solid #f2f2f2}.hero{min-height:260px;padding:23px 20px}.hero h1{font-size:23px}.hero p{font-size:11px}.benefits{grid-template-columns:repeat(2,1fr);padding:13px}.benefit{justify-content:flex-start}.benefit-icon{width:34px;height:34px}.category-strip{grid-template-columns:repeat(2,1fr)}.products-shell{padding:12px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product{padding:10px}.product-image{height:125px}.product h3{font-size:11px}.price{font-size:12px}.add{font-size:10px}.section-head h2{font-size:15px}.deal-banner h2{font-size:14px}.deal-banner .gift{font-size:32px}.footer-content{grid-template-columns:1fr 1fr}.footer-content>div:first-child{grid-column:1/-1}.grid2{grid-template-columns:1fr}.cart{padding:14px}.cart-item{flex-wrap:wrap}.admin-box,.modal-box{padding:14px}}
+@media print{header,footer,.admin-overlay,.support-fab,.no-print{display:none!important}body{background:#fff}.invoice{border:0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="container header-top">
+  <button class="menu-button" onclick="toggleMenu()" aria-label="منو">☰</button>
+  <a class="logo" href="#home">ARSAM <span>SHOP</span></a>
+  <div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="جستجو در بین هزاران محصول..." oninput="showProducts()"></div>
+  <div class="header-actions">
+   <button class="header-btn" onclick="openAccount()">👤 حساب کاربری</button>
+   <button class="header-btn primary" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 سبد <span id="cartCount">۰</span></button>
+   <button class="header-btn" onclick="openAdmin()">مدیریت</button>
+  </div>
+ </div>
+ <div class="nav-row"><nav class="container nav-inner" id="nav">
+  <a href="#home">صفحه اصلی</a><a href="#categories">دسته‌بندی کالاها</a><a href="#products-section">همه محصولات</a><a href="#cart">سبد خرید</a><a href="#about">درباره ما</a>
+ </nav></div>
+</header>
+<main class="container">
+ <section class="hero" id="home"><div class="hero-content"><span class="hero-tag">فروشگاه اینترنتی ARSAM SHOP</span><h1>هرآنچه نیاز داری، یک‌جا پیدا کن</h1><p>محصولات منتخب، تجربه خرید ساده و قیمت‌های شفاف؛ خرید آنلاین را با ارسام‌شاپ تجربه کن.</p><a class="hero-button" href="#products-section">مشاهده محصولات</a></div></section>
+ <section class="benefits">
+  <div class="benefit"><span class="benefit-icon">🚚</span><div><b>ارسال به سراسر کشور</b><small>ثبت و پیگیری سفارش</small></div></div>
+  <div class="benefit"><span class="benefit-icon">💳</span><div><b>پرداخت امن</b><small>درگاه پس از راه‌اندازی</small></div></div>
+  <div class="benefit"><span class="benefit-icon">🎧</span><div><b>پشتیبانی مشتریان</b><small>همراه در مسیر خرید</small></div></div>
+  <div class="benefit"><span class="benefit-icon">↩️</span><div><b>ضمانت بازگشت</b><small>طبق قوانین فروشگاه</small></div></div>
+ </section>
+ <section class="section" id="categories"><div class="section-head"><div><h2>دسته‌بندی‌های منتخب</h2><p>برای شروع خرید، یک دسته را انتخاب کن</p></div></div>
+  <div class="category-strip">
+   <div class="category" onclick="selectCategory('دیجیتال')"><span class="category-icon">🎧</span><h3>کالای دیجیتال</h3></div>
+   <div class="category" onclick="selectCategory('پوشاک')"><span class="category-icon">👕</span><h3>پوشاک</h3></div>
+   <div class="category" onclick="selectCategory('ورزشی')"><span class="category-icon">👟</span><h3>ورزشی</h3></div>
+   <div class="category" onclick="selectCategory('اکسسوری')"><span class="category-icon">⌚</span><h3>اکسسوری</h3></div>
+  </div>
+ </section>
+ <section class="deal-banner"><div><h2>پیشنهادهای جذاب ارسام‌شاپ</h2><p>محصولات منتخب را بررسی کن و خریدت را هوشمندانه انجام بده.</p></div><div class="gift">🎁</div></section>
+ <section class="section" id="products-section"><div class="section-head"><div><h2>محصولات فروشگاه</h2><p>انتخابی از محصولات موجود در فروشگاه</p></div></div>
+  <div class="products-shell">
+   <div class="toolbar"><div class="filters">
+    <button class="filter active" onclick="selectCategory('همه',this)">همه</button><button class="filter" onclick="selectCategory('دیجیتال',this)">دیجیتال</button><button class="filter" onclick="selectCategory('پوشاک',this)">پوشاک</button><button class="filter" onclick="selectCategory('ورزشی',this)">ورزشی</button><button class="filter" onclick="selectCategory('اکسسوری',this)">اکسسوری</button>
+   </div><select class="filter" id="sortProducts" onchange="showProducts()"><option value="default">مرتب‌سازی: پیش‌فرض</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option><option value="name">نام محصول</option></select></div>
+   <div class="products" id="products"></div>
+  </div>
+ </section>
+ <section class="cart" id="cart"><h2>🛒 سبد خرید شما</h2><div id="cartItems"><p class="empty">سبد خرید شما خالی است.</p></div>
+  <div class="grid2"><input class="form-control" id="couponInput" placeholder="کد تخفیف"><button class="action-btn" onclick="applyCoupon()">اعمال کد تخفیف</button></div><p class="hint" id="couponMessage">کد آزمایشی: ARSAM10 (۱۰٪ تخفیف)</p>
+  <div class="total" id="total">مجموع: ۰ تومان</div><button class="action-btn" onclick="checkout()">ثبت سفارش</button>
+ </section>
+ <section class="panel-card"><h2>🔢 تبدیل تومان به ریال و حروف</h2><input class="form-control" id="moneyInput" inputmode="numeric" placeholder="مبلغ را به تومان وارد کن" oninput="updateMoneyWords()"><div class="money-result" id="moneyWords">مبلغ به حروف: صفر تومان<br>معادل ریالی: صفر ریال</div></section>
+</main>
+<footer id="about"><div class="container"><div class="footer-content"><div><h3>ARSAM SHOP</h3><p>فروشگاه اینترنتی ارسام؛ تلاش برای تجربه خریدی آسان و لذت‌بخش.</p></div><div><h3>دسترسی سریع</h3><a href="#home">صفحه اصلی</a><a href="#categories">دسته‌بندی‌ها</a><a href="#products-section">محصولات</a></div><div><h3>خدمات مشتریان</h3><a href="#about">درباره ما</a><a href="mailto:support@example.com">تماس با ما</a><a href="#cart">سبد خرید</a></div></div><div class="copyright">© تمامی حقوق برای ARSAM SHOP محفوظ است.</div></div></footer>
+<button class="support-fab" onclick="openSupport()">💬 پشتیبانی</button>
+
+<div class="modal-overlay" id="accountModal" onclick="if(event.target===this)closeModal('accountModal')"><div class="modal-box"><button class="modal-close" onclick="closeModal('accountModal')">بستن ✕</button><h2>حساب مشتری</h2><p class="hint">حساب آزمایشی این نسخه فقط روی همین مرورگر ذخیره می‌شود.</p><input id="customerName" placeholder="نام و نام خانوادگی"><input id="customerPhone" inputmode="tel" placeholder="شماره موبایل"><input id="customerAddress" placeholder="آدرس تحویل"><button onclick="saveCustomer()">ذخیره اطلاعات</button><hr><h3>سفارش‌های من</h3><div id="myOrders"></div></div></div>
+<div class="modal-overlay" id="checkoutModal" onclick="if(event.target===this)closeModal('checkoutModal')"><div class="modal-box"><button class="modal-close" onclick="closeModal('checkoutModal')">بستن ✕</button><h2>تکمیل سفارش</h2><p class="hint">این نسخه پرداخت آنلاین واقعی ندارد و سفارش به‌صورت آزمایشی ثبت می‌شود.</p><input id="checkoutName" placeholder="نام تحویل‌گیرنده"><input id="checkoutPhone" inputmode="tel" placeholder="شماره موبایل"><textarea id="checkoutAddress" placeholder="آدرس کامل"></textarea><div id="checkoutSummary" class="money-result"></div><button onclick="confirmOrder()">ثبت سفارش آزمایشی</button></div></div>
+<div class="modal-overlay" id="invoiceModal" onclick="if(event.target===this)closeModal('invoiceModal')"><div class="modal-box"><button class="modal-close no-print" onclick="closeModal('invoiceModal')">بستن ✕</button><div id="invoiceContent"></div><button class="no-print" onclick="window.print()">چاپ / ذخیره فاکتور</button></div></div>
+<div class="modal-overlay" id="supportModal" onclick="if(event.target===this)closeModal('supportModal')"><div class="modal-box"><button class="modal-close" onclick="closeModal('supportModal')">بستن ✕</button><h2>پشتیبانی ARSAM SHOP</h2><p>برای پشتیبانی، پیام خود را آماده کن:</p><textarea id="supportMessage" placeholder="متن پیام..."></textarea><a id="supportEmail" href="mailto:support@example.com">ارسال ایمیل به پشتیبانی</a><p class="hint">آدرس ایمیل نمونه است؛ آن را با ایمیل واقعی فروشگاه جایگزین کن.</p></div></div>
+<div class="admin-overlay" id="adminPanel" onclick="if(event.target===this)closeAdmin()"><div class="admin-box">
+ <button class="admin-close" onclick="closeAdmin()">بستن ✕</button><h2>مدیریت ARSAM SHOP</h2><p>پنل آزمایشی؛ رمز پیش‌فرض: 2580</p>
+ <div class="tabs"><button class="tab active" onclick="adminTab('productsTab',this)">محصولات و موجودی</button><button class="tab" onclick="adminTab('ordersTab',this)">سفارش‌ها</button><button class="tab" onclick="adminTab('reportsTab',this)">گزارش فروش</button></div>
+ <div id="productsTab"><hr><h3 id="formTitle">افزودن محصول جدید</h3><input id="pName" placeholder="نام محصول"><input id="pPrice" type="number" min="0" placeholder="قیمت به تومان"><input id="pStock" type="number" min="0" placeholder="موجودی انبار"><input id="pCategory" placeholder="دسته‌بندی (مثلاً دیجیتال)"><input id="pImage" type="url" placeholder="آدرس تصویر (اختیاری)"><label for="pImageFile" class="hint">یا انتخاب عکس از گالری گوشی:</label><input id="pImageFile" type="file" accept="image/*"><img id="imagePreview" class="image-preview" alt="پیش‌نمایش عکس"><input id="pBadge" placeholder="برچسب محصول (اختیاری)"><textarea id="pDescription" placeholder="توضیحات محصول"></textarea><button onclick="saveAdminProduct()">ذخیره محصول</button><button onclick="cancelEdit()">لغو و پاک‌کردن فرم</button><hr><h3>فهرست محصولات</h3><div id="adminProducts"></div></div>
+ <div id="ordersTab" hidden><hr><h3>مدیریت سفارش‌ها</h3><div id="adminOrders"></div></div><div id="reportsTab" hidden><hr><h3>گزارش فروش</h3><div id="adminReports"></div></div>
+</div></div>
+<script>
+"use strict";
+const DEFAULT_PRODUCTS=[
+{id:1,name:"هدفون بلوتوثی",category:"دیجیتال",price:850000,stock:12,description:"هدفون با طراحی مدرن",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",badge:"پرفروش"},
+{id:2,name:"ساعت هوشمند",category:"اکسسوری",price:1250000,stock:8,description:"ساعت هوشمند با طراحی زیبا",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",badge:"ویژه"},
+{id:3,name:"کفش ورزشی",category:"ورزشی",price:2100000,stock:6,description:"کفش مناسب استفاده روزمره",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",badge:"محبوب"},
+{id:4,name:"عینک آفتابی",category:"اکسسوری",price:650000,stock:10,description:"عینک با طراحی جذاب",image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500",badge:"جدید"},
+{id:5,name:"تی‌شرت اسپرت",category:"پوشاک",price:490000,stock:15,description:"تی‌شرت مناسب استایل روزانه",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",badge:"جدید"},
+{id:6,name:"کوله پشتی",category:"پوشاک",price:980000,stock:7,description:"کوله مناسب استفاده روزانه",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",badge:"محبوب"},
+{id:7,name:"اسپیکر بلوتوثی",category:"دیجیتال",price:1150000,stock:9,description:"اسپیکر قابل حمل",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500",badge:"ویژه"},
+{id:8,name:"کفش روزمره",category:"ورزشی",price:1750000,stock:5,description:"کفش راحت و سبک",image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=500",badge:"محبوب"}];
+const getStore=(key,fallback)=>{try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}};
+const setStore=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){alert("ذخیره انجام نشد؛ ممکن است حافظه مرورگر پر شده باشد.");return false}};
+let products=getStore("arsam_products",DEFAULT_PRODUCTS).map(p=>({...p,stock:Number(p.stock??10),price:Number(p.price)}));
+let orders=getStore("arsam_orders",[]),customers=getStore("arsam_customers",{}),favorites=getStore("arsam_favorites",[]);
+let cart=[],activeCategory="همه",editingProductId=null,selectedProductImage="",appliedCoupon=false;
+const DEMO_ADMIN_CODE="2580";
+const money=value=>Number(value||0).toLocaleString("fa-IR")+" تومان";
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function persistProducts(){return setStore("arsam_products",products)}
+function showProducts(){
+ const q=(document.getElementById("search")?.value||"").trim().toLowerCase();
+ let list=products.filter(p=>(String(p.name+" "+p.description+" "+p.category).toLowerCase().includes(q))&&(activeCategory==="همه"||p.category===activeCategory));
+ const sort=document.getElementById("sortProducts")?.value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"fa"));
+ const box=document.getElementById("products");
+ if(!list.length){box.innerHTML='<p class="empty">محصولی پیدا نشد.</p>';return}
+ box.innerHTML=list.map(p=>`<article class="product">${p.badge?`<span class="badge">${escapeHTML(p.badge)}</span>`:""}<button class="favorite" aria-label="علاقه‌مندی" onclick="toggleFavorite(${Number(p.id)})">${favorites.includes(p.id)?"♥":"♡"}</button>${p.image?`<img class="product-image" src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.visibility='hidden'">`:`<div class="product-image"></div>`}<h3>${escapeHTML(p.name)}</h3><p class="product-description">${escapeHTML(p.description||"")}</p><div class="product-meta"><span>⭐ ۴.۵</span><span class="stock">${p.stock>0?"موجود":"ناموجود"}</span></div><div class="price">${money(p.price)}</div><button class="add" ${p.stock<=0?"disabled":""} onclick="addToCart(${Number(p.id)})">${p.stock>0?"افزودن به سبد خرید":"ناموجود"}</button></article>`).join("");
+}
+function selectCategory(category,button){activeCategory=category;document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");else document.querySelectorAll(".filter").forEach(b=>{if(b.textContent.trim()===category)b.classList.add("active")});showProducts();document.getElementById("products-section").scrollIntoView({behavior:"smooth"});}
+function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];setStore("arsam_favorites",favorites);showProducts();}
+function addToCart(id){const p=products.find(x=>x.id===id);if(!p||p.stock<=0)return alert("این محصول موجود نیست.");const item=cart.find(x=>x.id===id);if(item){if(item.quantity>=p.stock)return alert("بیشتر از موجودی انبار نمی‌توانی اضافه کنی.");item.quantity++}else cart.push({...p,quantity:1});updateCart();}
+function changeQuantity(id,amount){const item=cart.find(x=>x.id===id),p=products.find(x=>x.id===id);if(!item)return;item.quantity+=amount;if(item.quantity<=0)cart=cart.filter(x=>x.id!==id);if(p&&item&&item.quantity>p.stock){item.quantity=p.stock;alert("تعداد به موجودی انبار محدود شد.")}updateCart();}
+function subtotal(){return cart.reduce((s,p)=>s+p.price*p.quantity,0)}
+function finalTotal(){return Math.round(subtotal()*(appliedCoupon?.9:1))}
+function updateCart(){const box=document.getElementById("cartItems"),count=cart.reduce((s,p)=>s+p.quantity,0);document.getElementById("cartCount").textContent=count.toLocaleString("fa-IR");if(!cart.length)box.innerHTML='<p class="empty">سبد خرید شما خالی است.</p>';else box.innerHTML=cart.map(p=>`<div class="cart-item"><span>${escapeHTML(p.name)}</span><div class="quantity"><button onclick="changeQuantity(${p.id},-1)">−</button>${p.quantity.toLocaleString("fa-IR")}<button onclick="changeQuantity(${p.id},1)">+</button></div><strong>${money(p.price*p.quantity)}</strong></div>`).join("");document.getElementById("total").textContent="مجموع: "+money(finalTotal())+(appliedCoupon?" (با ۱۰٪ تخفیف)":"");}
+function applyCoupon(){const code=document.getElementById("couponInput").value.trim().toUpperCase();if(code==="ARSAM10"){appliedCoupon=true;document.getElementById("couponMessage").textContent="کد تخفیف با موفقیت اعمال شد.";}else{appliedCoupon=false;document.getElementById("couponMessage").textContent="کد تخفیف معتبر نیست."}updateCart();}
+function toggleMenu(){document.getElementById("nav").classList.toggle("show")}
+document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("show")));
+function normalizeDigits(v){return String(v).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim()}
+function openAdmin(){const entered=prompt("رمز آزمایشی مدیریت را وارد کن:");if(entered===null)return;if(normalizeDigits(entered)!==DEMO_ADMIN_CODE)return alert("رمز اشتباه است.");document.getElementById("adminPanel").style.display="block";renderAdminProducts();renderOrders();renderReports();}
+function closeAdmin(){document.getElementById("adminPanel").style.display="none";cancelEdit()}
+function adminTab(id,button){["productsTab","ordersTab","reportsTab"].forEach(x=>document.getElementById(x).hidden=x!==id);document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));button.classList.add("active");}
+function cancelEdit(){editingProductId=null;selectedProductImage="";["pName","pPrice","pStock","pCategory","pImage","pBadge","pDescription","pImageFile"].forEach(id=>document.getElementById(id).value="");document.getElementById("imagePreview").style.display="none";document.getElementById("formTitle").textContent="افزودن محصول جدید";}
+const imageInput=document.getElementById("pImageFile"),imagePreview=document.getElementById("imagePreview");
+function compressProductImage(file){return new Promise((resolve,reject)=>{if(!file||!file.type.startsWith("image/"))return reject(Error("فایل تصویر معتبر نیست."));const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const scale=Math.min(1,900/Math.max(img.width,img.height)),canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",.72))};img.onerror=()=>reject(Error("خواندن تصویر ناموفق بود."));img.src=reader.result};reader.onerror=()=>reject(Error("فایل قابل خواندن نیست."));reader.readAsDataURL(file)})}
+function showImagePreview(src){imagePreview.src=src;imagePreview.style.display="block"}
+imageInput.addEventListener("change",async()=>{if(!imageInput.files[0])return;try{selectedProductImage=await compressProductImage(imageInput.files[0]);showImagePreview(selectedProductImage)}catch(e){alert(e.message)}});
+document.getElementById("pImage").addEventListener("input",e=>{if(e.target.value.trim()){selectedProductImage="";imagePreview.style.display="none"}});
+function saveAdminProduct(){const name=document.getElementById("pName").value.trim(),price=Number(document.getElementById("pPrice").value),stock=Number(document.getElementById("pStock").value||0),category=document.getElementById("pCategory").value.trim();if(!name||!category||!Number.isFinite(price)||price<0||!Number.isFinite(stock)||stock<0)return alert("نام، دسته‌بندی، قیمت و موجودی را درست وارد کن.");const old=products.find(p=>p.id===editingProductId);const product={id:editingProductId??Date.now(),name,price,stock,category,image:selectedProductImage||document.getElementById("pImage").value.trim()||(old?.image||""),badge:document.getElementById("pBadge").value.trim(),description:document.getElementById("pDescription").value.trim()};if(old)products=products.map(p=>p.id===editingProductId?product:p);else products.unshift(product);if(!persistProducts())return;cancelEdit();renderAdminProducts();showProducts();alert("محصول ذخیره شد.");}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;editingProductId=id;document.getElementById("formTitle").textContent="ویرایش محصول";document.getElementById("pName").value=p.name;document.getElementById("pPrice").value=p.price;document.getElementById("pStock").value=p.stock;document.getElementById("pCategory").value=p.category;document.getElementById("pImage").value=p.image?.startsWith("data:")?"":(p.image||"");document.getElementById("pBadge").value=p.badge||"";document.getElementById("pDescription").value=p.description||"";selectedProductImage=p.image?.startsWith("data:")?p.image:"";if(p.image)showImagePreview(p.image);document.getElementById("productsTab").scrollIntoView({behavior:"smooth"});}
+function deleteProduct(id){if(!confirm("این محصول حذف شود؟"))return;products=products.filter(p=>p.id!==id);persistProducts();renderAdminProducts();showProducts();}
+function renderAdminProducts(){document.getElementById("adminProducts").innerHTML=products.map(p=>`<div class="admin-product"><div><b>${escapeHTML(p.name)}</b><p>${money(p.price)} | موجودی: ${p.stock}</p></div><button class="edit" onclick="editProduct(${p.id})">ویرایش</button><button class="delete" onclick="deleteProduct(${p.id})">حذف</button></div>`).join("")||'<p class="empty">محصولی ثبت نشده است.</p>'}
+function openAccount(){const c=getStore("arsam_current_customer",null);document.getElementById("customerName").value=c?.name||"";document.getElementById("customerPhone").value=c?.phone||"";document.getElementById("customerAddress").value=c?.address||"";renderMyOrders();document.getElementById("accountModal").style.display="block";}
+function saveCustomer(){const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim();if(!name||!phone)return alert("نام و شماره موبایل را وارد کن.");const c={name,phone,address};setStore("arsam_current_customer",c);customers[phone]=c;setStore("arsam_customers",customers);alert("اطلاعات این مرورگر ذخیره شد.");renderMyOrders();}
+function renderMyOrders(){const c=getStore("arsam_current_customer",null),box=document.getElementById("myOrders");if(!c){box.innerHTML='<p class="hint">ابتدا اطلاعات حساب را ذخیره کن.</p>';return}const mine=orders.filter(o=>o.phone===c.phone);box.innerHTML=mine.length?mine.map(o=>`<div class="order-row"><span>سفارش ${escapeHTML(o.id)}</span><span>${money(o.total)}</span><span class="status">${escapeHTML(o.status)}</span><button onclick="showInvoice('${o.id}')">فاکتور</button></div>`).join(""):'<p class="hint">هنوز سفارشی نداری.</p>'}
+function checkout(){if(!cart.length)return alert("سبد خرید خالی است.");const c=getStore("arsam_current_customer",null);document.getElementById("checkoutName").value=c?.name||"";document.getElementById("checkoutPhone").value=c?.phone||"";document.getElementById("checkoutAddress").value=c?.address||"";document.getElementById("checkoutSummary").textContent="مبلغ قابل پرداخت آزمایشی: "+money(finalTotal());document.getElementById("checkoutModal").style.display="block";}
+function confirmOrder(){const name=document.getElementById("checkoutName").value.trim(),phone=document.getElementById("checkoutPhone").value.trim(),address=document.getElementById("checkoutAddress").value.trim();if(!name||!phone||!address)return alert("تمام اطلاعات تحویل را وارد کن.");for(const item of cart){const p=products.find(x=>x.id===item.id);if(!p||p.stock<item.quantity)return alert("موجودی "+item.name+" کافی نیست؛ سبد را بررسی کن.")}cart.forEach(item=>{const p=products.find(x=>x.id===item.id);p.stock-=item.quantity});const order={id:"AS"+Date.now().toString().slice(-8),date:new Date().toLocaleString("fa-IR"),name,phone,address,items:cart.map(x=>({id:x.id,name:x.name,price:x.price,quantity:x.quantity})),subtotal:subtotal(),discount:appliedCoupon?subtotal()*.1:0,total:finalTotal(),status:"در انتظار بررسی"};orders.unshift(order);setStore("arsam_orders",orders);persistProducts();setStore("arsam_current_customer",{name,phone,address});customers[phone]={name,phone,address};setStore("arsam_customers",customers);cart=[];appliedCoupon=false;document.getElementById("couponInput").value="";updateCart();closeModal("checkoutModal");showProducts();showInvoice(order.id);if(document.getElementById("adminPanel").style.display==="block"){renderAdminProducts();renderOrders();renderReports()}}
+function renderOrders(){const box=document.getElementById("adminOrders");box.innerHTML=orders.length?orders.map(o=>`<div class="order-row"><div><b>${escapeHTML(o.id)}</b><p>${escapeHTML(o.name)} | ${escapeHTML(o.phone)} | ${escapeHTML(o.date)}</p><p>${money(o.total)} · ${escapeHTML(o.address)}</p></div><select onchange="changeOrderStatus('${o.id}',this.value)">${["در انتظار بررسی","تأیید شده","در حال آماده‌سازی","ارسال شده","تحویل شده","لغو شده"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select><button onclick="showInvoice('${o.id}')">فاکتور</button></div>`).join(""):'<p class="empty">هنوز سفارشی ثبت نشده است.</p>'}
+function changeOrderStatus(id,status){const o=orders.find(x=>x.id===id);if(!o)return;o.status=status;setStore("arsam_orders",orders);renderOrders();renderReports();}
+function renderReports(){const completed=orders.filter(o=>o.status!=="لغو شده"),revenue=completed.reduce((s,o)=>s+o.total,0),units=completed.reduce((s,o)=>s+o.items.reduce((a,i)=>a+i.quantity,0),0);document.getElementById("adminReports").innerHTML=`<div class="grid2"><div class="money-result">تعداد کل سفارش‌ها: <b>${orders.length.toLocaleString("fa-IR")}</b></div><div class="money-result">سفارش‌های غیرلغوشده: <b>${completed.length.toLocaleString("fa-IR")}</b></div><div class="money-result">جمع مبلغ سفارش‌ها: <b>${money(revenue)}</b></div><div class="money-result">تعداد کالاهای سفارش‌داده‌شده: <b>${units.toLocaleString("fa-IR")}</b></div></div><p class="hint">این گزارش بر اساس سفارش‌های ذخیره‌شده در همین مرورگر است.</p>`}
+function showInvoice(id){const o=orders.find(x=>x.id===id);if(!o)return;document.getElementById("invoiceContent").innerHTML=`<div class="invoice"><h2>ARSAM SHOP | فاکتور سفارش</h2><p>شماره سفارش: ${escapeHTML(o.id)}</p><p>تاریخ: ${escapeHTML(o.date)}</p><p>مشتری: ${escapeHTML(o.name)} | ${escapeHTML(o.phone)}</p><p>آدرس: ${escapeHTML(o.address)}</p><hr>${o.items.map(i=>`<p>${escapeHTML(i.name)} × ${i.quantity} — ${money(i.price*i.quantity)}</p>`).join("")}<hr><p>مبلغ اولیه: ${money(o.subtotal)}</p><p>تخفیف: ${money(o.discount)}</p><h3>مبلغ نهایی: ${money(o.total)}</h3><p>وضعیت: ${escapeHTML(o.status)}</p><p class="hint">این فاکتور آزمایشی است و رسید پرداخت بانکی محسوب نمی‌شود.</p></div>`;document.getElementById("invoiceModal").style.display="block";}
+function closeModal(id){document.getElementById(id).style.display="none"}
+function openSupport(){document.getElementById("supportModal").style.display="block";const msg=document.getElementById("supportMessage");document.getElementById("supportEmail").href="mailto:support@example.com?body="+encodeURIComponent(msg.value);msg.oninput=()=>document.getElementById("supportEmail").href="mailto:support@example.com?body="+encodeURIComponent(msg.value)}
+const ones=["صفر","یک","دو","سه","چهار","پنج","شش","هفت","هشت","نه"],teens=["ده","یازده","دوازده","سیزده","چهارده","پانزده","شانزده","هفده","هجده","نوزده"],tens=["","","بیست","سی","چهل","پنجاه","شصت","هفتاد","هشتاد","نود"],hundreds=["","صد","دویست","سیصد","چهارصد","پانصد","ششصد","هفتصد","هشتصد","نهصد"],scales=["","هزار","میلیون","میلیارد","هزار میلیارد"];
+function threeDigits(n){let a=[],h=Math.floor(n/100),r=n%100;if(h)a.push(hundreds[h]);if(r>=10&&r<20)a.push(teens[r-10]);else{let t=Math.floor(r/10),u=r%10;if(t)a.push(tens[t]);if(u)a.push(ones[u])}return a.join(" و ")}
+function numberToWords(n){if(n===0)return"صفر";let a=[],i=0;while(n>0){let part=n%1000;if(part){let s=threeDigits(part);if(scales[i])s+=" "+scales[i];a.unshift(s)}n=Math.floor(n/1000);i++}return a.join(" و ")}
+function updateMoneyWords(){let raw=document.getElementById("moneyInput").value.replace(/[^\d۰-۹٠-٩]/g,"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));let n=Number(raw||0),out=document.getElementById("moneyWords");if(!Number.isSafeInteger(n)||n>999999999999999){out.textContent="مبلغ واردشده بیش از حد مجاز است";return}out.innerHTML="مبلغ به حروف: "+numberToWords(n)+" تومان<br>معادل ریالی: "+(n*10).toLocaleString("fa-IR")+" ریال"}
+function init(){showProducts();updateCart();updateMoneyWords()}
+init();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.log("SW:",e)))}
+</script>
+</body>
+</html>
