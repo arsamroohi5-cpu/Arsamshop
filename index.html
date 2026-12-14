@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arsam Shop | فروشگاه اینترنتی</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+header {
+    background: #101b35;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #36d6c3;
+}
+
+.cart-button {
+    background: #36d6c3;
+    color: #102033;
+    border: 0;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero {
+    margin: 25px auto;
+    width: 90%;
+    padding: 35px 20px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #10213e, #176b79);
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #d7f5f0;
+    line-height: 2;
+}
+
+.search {
+    display: block;
+    width: 90%;
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 15px;
+    outline-color: #36b9ad;
+}
+
+.section-title {
+    width: 90%;
+    margin: 30px auto 18px;
+    font-size: 22px;
+}
+
+.products {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.product {
+    background: white;
+    border-radius: 15px;
+    padding: 12px;
+    box-shadow: 0 3px 14px #0000000c;
+}
+
+.product img {
+    width: 100%;
+    height: 145px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #f7f8fa;
+}
+
+.product h3 {
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+.price {
+    color: #079b80;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.add {
+    width: 100%;
+    background: #142644;
+    color: white;
+    border: 0;
+    padding: 11px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.add:active, .cart-button:active {
+    transform: scale(.97);
+}
+
+.cart {
+    width: 90%;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.quantity button {
+    padding: 5px 9px;
+    border: 0;
+    border-radius: 5px;
+    background: #e5f5f2;
+    cursor: pointer;
+}
+
+.total {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #079b80;
+}
+
+footer {
+    background: #101b35;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    line-height: 2;
+}
+
+@media (min-width: 700px) {
+    .products {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ARSAM SHOP</div>
+    <button class="cart-button"
+    onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
+        🛒 سبد خرید <span id="cartCount">0</span>
+    </button>
+</header>
+
+<section class="hero">
+    <h1>به ارسام‌شاپ خوش آمدید</h1>
+    <p>خرید آسان، سریع و مطمئن</p>
+    <p>محصولات مورد علاقه‌ات رو اینجا پیدا کن.</p>
+</section>
+
+<input
+    class="search"
+    id="search"
+    type="text"
+    placeholder="🔍 جست‌وجوی محصولات..."
+    oninput="showProducts()"
+>
+
+<h2 class="section-title">محصولات فروشگاه</h2>
+
+<div class="products" id="products"></div>
+
+<section class="cart" id="cart">
+    <h2>🛒 سبد خرید شما</h2>
+    <div id="cartItems">
+        <p style="margin-top:15px">سبد خرید خالی است.</p>
+    </div>
+    <div class="total" id="total">مجموع: ۰ تومان</div>
+</section>
+
+<footer>
+    <h3>ARSAM SHOP</h3>
+    <p>فروشگاه اینترنتی ارسام</p>
+    <p>تمام حقوق محفوظ است.</p>
+</footer>
+
+<script>
+const products = [
+    {
+        id: 1,
+        name: "هدفون بلوتوثی",
+        price: 850000,
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+    },
+    {
+        id: 2,
+        name: "ساعت هوشمند",
+        price: 1250000,
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+    },
+    {
+        id: 3,
+        name: "کفش ورزشی",
+        price: 2100000,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+    },
+    {
+        id: 4,
+        name: "عینک آفتابی",
+        price: 650000,
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"
+    }
+];
+
+let cart = [];
+
+const money = number =>
+    number.toLocaleString("fa-IR") + " تومان";
+
+function showProducts() {
+    const query = document.getElementById("search")
+        .value.trim().toLowerCase();
+
+    const filtered = products.filter(p =>
+        p.name.toLowerCase().includes(query)
+    );
+
+    document.getElementById("products").innerHTML =
+        filtered.map(p => `
+            <div class="product">
+                <img src="${p.image}" alt="${p.name}">
+                <h3>${p.name}</h3>
+                <div class="price">${money(p.price)}</div>
+                <button class="add" onclick="addToCart(${p.id})">
+                    افزودن به سبد خرید
+                </button>
+            </div>
+        `).join("") || "<p>محصولی پیدا نشد.</p>";
+}
+
+function addToCart(id) {
+    const item = cart.find(p => p.id === id);
+
+    if (item) {
+        item.quantity++;
+    } else {
+        const product = products.find(p => p.id === id);
+        cart.push({...product, quantity: 1});
+    }
+
+    updateCart();
+}
+
+function changeQuantity(id, amount) {
+    const item = cart.find(p => p.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(p => p.id !== id);
+    }
+
+    updateCart();
+}
+
+function updateCart() {
+    const container = document.getElementById("cartItems");
+
+    document.getElementById("cartCount").textContent =
+        cart.reduce((sum, p) => sum + p.quantity, 0)
+        .toLocaleString("fa-IR");
+
+    if (cart.length === 0) {
+        container.innerHTML =
+            "<p style='margin-top:15px'>سبد خرید خالی است.</p>";
+    } else {
+        container.innerHTML = cart.map(p => `
+            <div class="cart-item">
+                <span>${p.name}</span>
+                <div class="quantity">
+                    <button onclick="changeQuantity(${p.id},-1)">−</button>
+                    ${p.quantity.toLocaleString("fa-IR")}
+                    <button onclick="changeQuantity(${p.id},1)">+</button>
+                </div>
+                <strong>${money(p.price * p.quantity)}</strong>
+            </div>
+        `).join("");
+    }
+
+    const total = cart.reduce(
+        (sum, p) => sum + p.price * p.quantity, 0
+    );
+
+    document.getElementById("total").textContent =
+        "مجموع: " + money(total);
+}
+
+showProducts();
+</script>
+
+</body>
+</html>
