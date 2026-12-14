@@ -1,296 +1,992 @@
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head>
+<head></head>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#071426">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ARSAM SHOP">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arsam Shop | فروشگاه اینترنتی</title>
+<meta name="theme-color" content="#101b35">
+<meta name="description" content="ارسام شاپ؛ خرید آسان، سریع و مطمئن">
+<title>ARSAM SHOP | فروشگاه اینترنتی</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+:root {
+    --navy:#101b35;
+    --navy2:#192c4d;
+    --teal:#36d6c3;
+    --bg:#f4f6fa;
+    --text:#19243a;
+    --muted:#7d8798;
+    --white:#fff;
 }
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
 
 body {
-    font-family: Tahoma, Arial, sans-serif;
-    background: #f5f7fb;
-    color: #172033;
+    font-family:Tahoma,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
 }
 
+button,input { font-family:inherit; }
+button { cursor:pointer; }
+
+.container {
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* HEADER */
+
 header {
-    background: #101b35;
-    color: white;
-    padding: 20px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+    background:var(--navy);
+    color:white;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 3px 15px #0002;
+}
+
+.topbar {
+    min-height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: bold;
-    color: #36d6c3;
+    color:var(--teal);
+    font-size:23px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.logo span {
+    color:white;
+}
+
+nav {
+    display:flex;
+    gap:25px;
+}
+
+nav a {
+    text-decoration:none;
+    color:#e4e9f1;
+    font-size:13px;
+}
+
+nav a:hover { color:var(--teal); }
+
+.header-actions {
+    display:flex;
+    align-items:center;
+    gap:10px;
 }
 
 .cart-button {
-    background: #36d6c3;
-    color: #102033;
-    border: 0;
-    padding: 12px 18px;
-    border-radius: 10px;
-    font-weight: bold;
-    cursor: pointer;
+    background:var(--teal);
+    color:var(--navy);
+    border:0;
+    border-radius:10px;
+    padding:12px 15px;
+    font-weight:bold;
 }
 
+.menu-button {
+    display:none;
+    background:none;
+    color:white;
+    border:0;
+    font-size:24px;
+}
+
+/* HERO */
+
 .hero {
-    margin: 25px auto;
-    width: 90%;
-    padding: 35px 20px;
-    border-radius: 20px;
-    background: linear-gradient(120deg, #10213e, #176b79);
-    color: white;
-    text-align: center;
+    margin-top:25px;
+    min-height:340px;
+    border-radius:24px;
+    overflow:hidden;
+    background:
+    linear-gradient(90deg,#101b35ee,#101b3580),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding:45px;
+    color:white;
+}
+
+.hero-content {
+    max-width:570px;
+}
+
+.hero-tag {
+    display:inline-block;
+    background:#36d6c326;
+    color:var(--teal);
+    padding:9px 14px;
+    border-radius:30px;
+    font-size:12px;
+    margin-bottom:18px;
 }
 
 .hero h1 {
-    font-size: 29px;
-    margin-bottom: 12px;
+    font-size:35px;
+    line-height:1.8;
+    margin-bottom:12px;
 }
 
 .hero p {
-    color: #d7f5f0;
-    line-height: 2;
+    color:#e0e8f3;
+    line-height:2.2;
+    font-size:14px;
 }
 
-.search {
-    display: block;
-    width: 90%;
-    max-width: 500px;
-    margin: 25px auto;
-    padding: 15px;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    font-size: 15px;
-    outline-color: #36b9ad;
+.hero-button {
+    display:inline-block;
+    margin-top:22px;
+    padding:14px 25px;
+    background:var(--teal);
+    color:var(--navy);
+    border-radius:11px;
+    text-decoration:none;
+    font-weight:bold;
 }
 
-.section-title {
-    width: 90%;
-    margin: 30px auto 18px;
-    font-size: 22px;
+/* FEATURES */
+
+.features {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin:25px 0 35px;
 }
+
+.feature {
+    background:white;
+    border-radius:15px;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    box-shadow:0 3px 15px #00000008;
+}
+
+.feature-icon {
+    width:45px;
+    height:45px;
+    border-radius:12px;
+    background:#e4f9f5;
+    display:grid;
+    place-items:center;
+    font-size:23px;
+}
+
+.feature h3 {
+    font-size:13px;
+    margin-bottom:7px;
+}
+
+.feature p {
+    font-size:11px;
+    color:var(--muted);
+}
+
+/* SECTION */
+
+.section {
+    margin:35px auto;
+}
+
+.section-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    gap:10px;
+}
+
+.section-heading h2 {
+    font-size:21px;
+}
+
+.section-heading p {
+    color:var(--muted);
+    font-size:12px;
+    margin-top:7px;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.category {
+    background:white;
+    border-radius:16px;
+    padding:20px 10px;
+    text-align:center;
+    border:1px solid #edf0f5;
+    transition:.2s;
+}
+
+.category:hover {
+    transform:translateY(-4px);
+    border-color:var(--teal);
+}
+
+.category-icon {
+    font-size:34px;
+    margin-bottom:12px;
+}
+
+.category h3 {
+    font-size:13px;
+}
+
+/* SEARCH AND FILTER */
+
+.search-box {
+    margin:30px 0 20px;
+}
+
+.search-box input {
+    width:100%;
+    padding:16px;
+    border:1px solid #e3e7ed;
+    border-radius:13px;
+    font-size:14px;
+    outline:none;
+    background:white;
+}
+
+.search-box input:focus {
+    border-color:var(--teal);
+}
+
+.filters {
+    display:flex;
+    gap:9px;
+    overflow-x:auto;
+    padding:5px 0 12px;
+}
+
+.filter {
+    flex-shrink:0;
+    border:1px solid #e0e5ec;
+    background:white;
+    color:var(--text);
+    padding:10px 17px;
+    border-radius:25px;
+    font-size:12px;
+}
+
+.filter.active {
+    background:var(--navy);
+    color:white;
+    border-color:var(--navy);
+}
+
+/* PRODUCTS */
 
 .products {
-    width: 90%;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
 }
 
 .product {
-    background: white;
-    border-radius: 15px;
-    padding: 12px;
-    box-shadow: 0 3px 14px #0000000c;
+    background:white;
+    border-radius:17px;
+    padding:12px;
+    border:1px solid #edf0f4;
+    transition:.25s;
+    position:relative;
 }
 
-.product img {
-    width: 100%;
-    height: 145px;
-    object-fit: contain;
-    border-radius: 10px;
-    background: #f7f8fa;
+.product:hover {
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px #0000000c;
+}
+
+.product-image {
+    width:100%;
+    height:175px;
+    object-fit:contain;
+    background:#f6f7fa;
+    border-radius:12px;
 }
 
 .product h3 {
-    font-size: 15px;
-    margin: 12px 0;
+    font-size:14px;
+    margin:14px 0 10px;
+}
+
+.product-description {
+    font-size:11px;
+    color:var(--muted);
+    margin-bottom:12px;
 }
 
 .price {
-    color: #079b80;
-    font-weight: bold;
-    margin-bottom: 12px;
+    color:#079b80;
+    font-size:15px;
+    font-weight:bold;
+    margin-bottom:13px;
 }
 
 .add {
-    width: 100%;
-    background: #142644;
-    color: white;
-    border: 0;
-    padding: 11px;
-    border-radius: 9px;
-    cursor: pointer;
+    width:100%;
+    background:var(--navy);
+    color:white;
+    border:0;
+    border-radius:10px;
+    padding:12px 5px;
+    font-size:12px;
 }
 
-.add:active, .cart-button:active {
-    transform: scale(.97);
+.add:hover {
+    background:#243c65;
 }
+
+.badge {
+    position:absolute;
+    top:20px;
+    right:20px;
+    background:#fff0e8;
+    color:#e66a36;
+    padding:6px 9px;
+    border-radius:7px;
+    font-size:10px;
+}
+
+/* PROMO */
+
+.promo {
+    margin:40px 0;
+    padding:30px;
+    background:linear-gradient(120deg,#10213e,#176b79);
+    color:white;
+    border-radius:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.promo h2 {
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.promo p {
+    font-size:13px;
+    line-height:2;
+    color:#d5eeee;
+}
+
+.promo-icon {
+    font-size:65px;
+}
+
+/* CART */
 
 .cart {
-    width: 90%;
-    margin: 30px auto;
-    padding: 20px;
-    background: white;
-    border-radius: 15px;
+    background:white;
+    border-radius:17px;
+    padding:22px;
+    margin:35px 0;
+}
+
+.cart h2 {
+    font-size:20px;
+    margin-bottom:15px;
 }
 
 .cart-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 0;
-    border-bottom: 1px solid #eee;
-    font-size: 13px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:15px 0;
+    border-bottom:1px solid #eee;
+    font-size:12px;
+}
+
+.quantity {
+    display:flex;
+    align-items:center;
+    gap:9px;
 }
 
 .quantity button {
-    padding: 5px 9px;
-    border: 0;
-    border-radius: 5px;
-    background: #e5f5f2;
-    cursor: pointer;
+    border:0;
+    background:#e4f9f5;
+    padding:7px 11px;
+    border-radius:7px;
 }
 
 .total {
-    margin-top: 20px;
-    font-weight: bold;
-    color: #079b80;
+    margin-top:20px;
+    font-size:17px;
+    font-weight:bold;
+    color:#079b80;
 }
+
+.empty {
+    color:var(--muted);
+    padding:15px 0;
+    font-size:13px;
+}
+
+/* FOOTER */
 
 footer {
-    background: #101b35;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    margin-top: 40px;
-    line-height: 2;
+    background:var(--navy);
+    color:white;
+    margin-top:50px;
+    padding:40px 0 20px;
 }
 
-@media (min-width: 700px) {
+.footer-content {
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:30px;
+}
+
+footer h3 {
+    color:var(--teal);
+    margin-bottom:15px;
+}
+
+footer p,footer a {
+    color:#bdc8d8;
+    font-size:12px;
+    line-height:2.5;
+    text-decoration:none;
+}
+
+footer a {
+    display:block;
+}
+
+.copyright {
+    text-align:center;
+    border-top:1px solid #ffffff20;
+    margin-top:30px;
+    padding-top:20px;
+    color:#aab5c5;
+    font-size:11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
     .products {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .categories {
+        grid-template-columns:repeat(4,1fr);
+    }
+
+    nav { gap:12px; }
+}
+
+@media(max-width:600px) {
+    .topbar {
+        min-height:65px;
+    }
+
+    .logo { font-size:19px; }
+
+    nav {
+        display:none;
+        position:absolute;
+        top:65px;
+        right:0;
+        left:0;
+        background:var(--navy);
+        padding:20px;
+        flex-direction:column;
+    }
+
+    nav.show { display:flex; }
+
+    .menu-button { display:block; }
+
+    .cart-button {
+        padding:10px;
+        font-size:11px;
+    }
+
+    .hero {
+        min-height:300px;
+        padding:25px 20px;
+        background-position:center;
+    }
+
+    .hero h1 { font-size:25px; }
+
+    .hero p { font-size:12px; }
+
+    .features {
+        grid-template-columns:1fr;
+        gap:10px;
+    }
+
+    .feature { padding:13px; }
+
+    .categories {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .products {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+
+    .product { padding:9px; }
+
+    .product-image { height:125px; }
+
+    .product h3 { font-size:12px; }
+
+    .price { font-size:12px; }
+
+    .add { font-size:10px; }
+
+    .section-heading h2 { font-size:17px; }
+
+    .promo { padding:20px; }
+
+    .promo h2 { font-size:17px; }
+
+    .promo-icon { font-size:45px; }
+
+    .footer-content {
+        grid-template-columns:1fr 1fr;
+    }
+
+    .footer-content > div:first-child {
+        grid-column:1/-1;
+    }
+
+    .cart { padding:15px; }
+
+    .cart-item {
+        flex-wrap:wrap;
     }
 }
 </style>
-</head>
+</head‹>
 
 <body>
 
 <header>
-    <div class="logo">ARSAM SHOP</div>
-    <button class="cart-button"
-    onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
-        🛒 سبد خرید <span id="cartCount">0</span>
-    </button>
+<div class="container topbar">
+
+    <div class="logo">ARSAM <span>SHOP</span></div>
+
+    <nav id="nav">
+        <a href="#home">خانه</a>
+        <a href="#categories">دسته‌بندی</a>
+        <a href="#products-section">محصولات</a>
+        <a href="#about">درباره ما</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="cart-button"
+        onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
+            🛒 سبد <span id="cartCount">۰</span>
+        </button>
+
+        <button class="menu-button" onclick="toggleMenu()">☰</button>
+    </div>
+
+</div>
 </header>
 
-<section class="hero">
-    <h1>به ارسام‌شاپ خوش آمدید</h1>
-    <p>خرید آسان، سریع و مطمئن</p>
-    <p>محصولات مورد علاقه‌ات رو اینجا پیدا کن.</p>
+<main class="container">
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="hero-tag">فروشگاه اینترنتی ARSAM SHOP</span>
+        <h1>خرید هوشمندانه، تجربه‌ای متفاوت</h1>
+        <p>
+            بهترین محصولات را با تجربه خریدی آسان،
+            سریع و مطمئن پیدا کن.
+            دنیای خرید آنلاین همین‌جاست!
+        </p>
+        <a class="hero-button" href="#products-section">
+            مشاهده محصولات ←
+        </a>
+    </div>
 </section>
 
-<input
-    class="search"
-    id="search"
-    type="text"
-    placeholder="🔍 جست‌وجوی محصولات..."
-    oninput="showProducts()"
->
+<section class="features">
 
-<h2 class="section-title">محصولات فروشگاه</h2>
+    <div class="feature">
+        <div class="feature-icon">🚚</div>
+        <div>
+            <h3>ارسال سفارش</h3>
+            <p>امکان ارسال به سراسر کشور</p>
+        </div>
+    </div>
 
-<div class="products" id="products"></div>
+    <div class="feature">
+        <div class="feature-icon">🛍️</div>
+        <div>
+            <h3>خرید آسان</h3>
+            <p>انتخاب راحت محصولات</p>
+        </div>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">💬</div>
+        <div>
+            <h3>پشتیبانی</h3>
+            <p>پاسخ‌گویی به مشتریان</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="section" id="categories">
+
+    <div class="section-heading">
+        <div>
+            <h2>دسته‌بندی محصولات</h2>
+            <p>محصول مورد علاقه‌ات را انتخاب کن</p>
+        </div>
+    </div>
+
+    <div class="categories">
+
+        <div class="category" onclick="selectCategory('دیجیتال')">
+            <div class="category-icon">🎧</div>
+            <h3>کالای دیجیتال</h3>
+        </div>
+
+        <div class="category" onclick="selectCategory('پوشاک')">
+            <div class="category-icon">👕</div>
+            <h3>پوشاک</h3>
+        </div>
+
+        <div class="category" onclick="selectCategory('ورزشی')">
+            <div class="category-icon">👟</div>
+            <h3>ورزشی</h3>
+        </div>
+
+        <div class="category" onclick="selectCategory('اکسسوری')">
+            <div class="category-icon">⌚</div>
+            <h3>اکسسوری</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="products-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>محصولات فروشگاه</h2>
+            <p>محصولات منتخب ارسام‌شاپ</p>
+        </div>
+    </div>
+
+    <div class="search-box">
+        <input
+            id="search"
+            type="search"
+            placeholder="🔍 جست‌وجوی نام محصول..."
+            oninput="showProducts()"
+        >
+    </div>
+
+    <div class="filters">
+        <button class="filter active" onclick="selectCategory('همه',this)">همه</button>
+        <button class="filter" onclick="selectCategory('دیجیتال',this)">دیجیتال</button>
+        <button class="filter" onclick="selectCategory('پوشاک',this)">پوشاک</button>
+        <button class="filter" onclick="selectCategory('ورزشی',this)">ورزشی</button>
+        <button class="filter" onclick="selectCategory('اکسسوری',this)">اکسسوری</button>
+    </div>
+
+    <div class="products" id="products"></div>
+
+</section>
+
+<section class="promo">
+    <div>
+        <h2>به دنیای ARSAM SHOP خوش آمدی!</h2>
+        <p>محصولات متنوع، تجربه خرید آسان و طراحی مدرن.</p>
+    </div>
+    <div class="promo-icon">🎁</div>
+</section>
 
 <section class="cart" id="cart">
+
     <h2>🛒 سبد خرید شما</h2>
+
     <div id="cartItems">
-        <p style="margin-top:15px">سبد خرید خالی است.</p>
+        <p class="empty">سبد خرید شما خالی است.</p>
     </div>
-    <div class="total" id="total">مجموع: ۰ تومان</div>
+
+    <div class="total" id="total">
+        مجموع: ۰ تومان
+    </div>
+
 </section>
 
-<footer>
-    <h3>ARSAM SHOP</h3>
-    <p>فروشگاه اینترنتی ارسام</p>
-    <p>تمام حقوق محفوظ است.</p>
+</main>
+
+<footer id="about">
+<div class="container">
+
+    <div class="footer-content">
+
+        <div>
+            <h3>ARSAM SHOP</h3>
+            <p>
+                فروشگاه اینترنتی ارسام؛
+                تلاش برای تجربه خریدی آسان و لذت‌بخش.
+            </p>
+        </div>
+
+        <div>
+            <h3>دسترسی سریع</h3>
+            <a href="#home">صفحه اصلی</a>
+            <a href="#categories">دسته‌بندی‌ها</a>
+            <a href="#products-section">محصولات</a>
+        </div>
+
+        <div>
+            <h3>خدمات مشتریان</h3>
+            <a href="#about">درباره ما</a>
+            <a href="#about">تماس با ما</a>
+            <a href="#cart">سبد خرید</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © تمامی حقوق برای ARSAM SHOP محفوظ است.
+    </div>
+
+</div>
 </footer>
 
 <script>
+
 const products = [
-    {
-        id: 1,
-        name: "هدفون بلوتوثی",
-        price: 850000,
-        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
-    },
-    {
-        id: 2,
-        name: "ساعت هوشمند",
-        price: 1250000,
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
-    },
-    {
-        id: 3,
-        name: "کفش ورزشی",
-        price: 2100000,
-        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
-    },
-    {
-        id: 4,
-        name: "عینک آفتابی",
-        price: 650000,
-        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"
-    }
+
+{
+    id:1,
+    name:"هدفون بلوتوثی",
+    category:"دیجیتال",
+    price:850000,
+    description:"هدفون با طراحی مدرن",
+    image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
+    badge:"پرفروش"
+},
+
+{
+    id:2,
+    name:"ساعت هوشمند",
+    category:"اکسسوری",
+    price:1250000,
+    description:"ساعت هوشمند با طراحی زیبا",
+    image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+    badge:"ویژه"
+},
+
+{
+    id:3,
+    name:"کفش ورزشی",
+    category:"ورزشی",
+    price:2100000,
+    description:"کفش مناسب استفاده روزمره",
+    image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",
+    badge:"محبوب"
+},
+
+{
+    id:4,
+    name:"عینک آفتابی",
+    category:"اکسسوری",
+    price:650000,
+    description:"عینک با طراحی جذاب",
+    image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500",
+    badge:"جدید"
+},
+
+{
+    id:5,
+    name:"تی‌شرت اسپرت",
+    category:"پوشاک",
+    price:490000,
+    description:"تی‌شرت مناسب استایل روزانه",
+    image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",
+    badge:"جدید"
+},
+
+{
+    id:6,
+    name:"کوله پشتی",
+    category:"پوشاک",
+    price:980000,
+    description:"کوله مناسب استفاده روزانه",
+    image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",
+    badge:"محبوب"
+},
+
+{
+    id:7,
+    name:"اسپیکر بلوتوثی",
+    category:"دیجیتال",
+    price:1150000,
+    description:"اسپیکر قابل حمل",
+    image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500",
+    badge:"ویژه"
+},
+
+{
+    id:8,
+    name:"کفش روزمره",
+    category:"ورزشی",
+    price:1750000,
+    description:"کفش راحت و سبک",
+    image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=500",
+    badge:"محبوب"
+}
+
 ];
 
 let cart = [];
+let activeCategory = "همه";
 
 const money = number =>
     number.toLocaleString("fa-IR") + " تومان";
 
+
 function showProducts() {
+
     const query = document.getElementById("search")
         .value.trim().toLowerCase();
 
-    const filtered = products.filter(p =>
-        p.name.toLowerCase().includes(query)
-    );
+    const filtered = products.filter(p => {
+
+        const matchesName =
+            p.name.toLowerCase().includes(query);
+
+        const matchesCategory =
+            activeCategory === "همه" ||
+            p.category === activeCategory;
+
+        return matchesName && matchesCategory;
+
+    });
 
     document.getElementById("products").innerHTML =
         filtered.map(p => `
-            <div class="product">
-                <img src="${p.image}" alt="${p.name}">
-                <h3>${p.name}</h3>
-                <div class="price">${money(p.price)}</div>
-                <button class="add" onclick="addToCart(${p.id})">
-                    افزودن به سبد خرید
-                </button>
+
+        <article class="product">
+
+            <span class="badge">${p.badge}</span>
+
+            <img
+                class="product-image"
+                src="${p.image}"
+                alt="${p.name}"
+                loading="lazy"
+            >
+
+            <h3>${p.name}</h3>
+
+            <p class="product-description">
+                ${p.description}
+            </p>
+
+            <div class="price">
+                ${money(p.price)}
             </div>
-        `).join("") || "<p>محصولی پیدا نشد.</p>";
+
+            <button class="add" onclick="addToCart(${p.id})">
+                افزودن به سبد خرید +
+            </button>
+
+        </article>
+
+        `).join("") ||
+        '<p class="empty">محصولی پیدا نشد.</p>';
+
 }
 
+
+function selectCategory(category, button) {
+
+    activeCategory = category;
+
+    document.querySelectorAll(".filter").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll(".filter").forEach(btn => {
+            if (btn.textContent.trim() === category) {
+                btn.classList.add("active");
+            }
+        });
+    }
+
+    showProducts();
+
+    document.getElementById("products-section")
+        .scrollIntoView({behavior:"smooth"});
+}
+
+
 function addToCart(id) {
+
     const item = cart.find(p => p.id === id);
 
     if (item) {
         item.quantity++;
     } else {
         const product = products.find(p => p.id === id);
-        cart.push({...product, quantity: 1});
+
+        if (!product) return;
+
+        cart.push({...product, quantity:1});
     }
 
     updateCart();
+
 }
 
+
 function changeQuantity(id, amount) {
+
     const item = cart.find(p => p.id === id);
 
     if (!item) return;
@@ -302,42 +998,96 @@ function changeQuantity(id, amount) {
     }
 
     updateCart();
+
 }
 
+
 function updateCart() {
+
     const container = document.getElementById("cartItems");
 
+    const count = cart.reduce(
+        (sum,p) => sum + p.quantity, 0
+    );
+
     document.getElementById("cartCount").textContent =
-        cart.reduce((sum, p) => sum + p.quantity, 0)
-        .toLocaleString("fa-IR");
+        count.toLocaleString("fa-IR");
 
     if (cart.length === 0) {
+
         container.innerHTML =
-            "<p style='margin-top:15px'>سبد خرید خالی است.</p>";
+            '<p class="empty">سبد خرید شما خالی است.</p>';
+
     } else {
+
         container.innerHTML = cart.map(p => `
+
             <div class="cart-item">
+
                 <span>${p.name}</span>
+
                 <div class="quantity">
+
                     <button onclick="changeQuantity(${p.id},-1)">−</button>
+
                     ${p.quantity.toLocaleString("fa-IR")}
+
                     <button onclick="changeQuantity(${p.id},1)">+</button>
+
                 </div>
-                <strong>${money(p.price * p.quantity)}</strong>
+
+                <strong>
+                    ${money(p.price * p.quantity)}
+                </strong>
+
             </div>
+
         `).join("");
+
     }
 
     const total = cart.reduce(
-        (sum, p) => sum + p.price * p.quantity, 0
+        (sum,p) => sum + p.price * p.quantity, 0
     );
 
     document.getElementById("total").textContent =
         "مجموع: " + money(total);
+
 }
 
+
+function toggleMenu() {
+
+    document.getElementById("nav")
+        .classList.toggle("show");
+
+}
+
+
+document.querySelectorAll("nav a").forEach(link => {
+
+    link.addEventListener("click", () => {
+        document.getElementById("nav")
+            .classList.remove("show");
+    });
+
+});
+
+
 showProducts();
+updateCart();
+
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("ARSAM PWA Ready"))
+      .catch(error => console.error("PWA Error:", error));
+  });
+}
 </script>
 
 </body>
-</html>
+</ht
